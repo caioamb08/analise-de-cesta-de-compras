@@ -18,6 +18,7 @@ A modelagem combinou dois algoritmos com **suporte mínimo estabelecido em 2%** 
 ## **Reprodução e Entregáveis**
 
 * **Notebook:** Execute **`associacao-projeto.ipynb`** após instalar as dependências (`pip install pandas numpy matplotlib pyECLAT mlxtend`).
-* **Visualização:** Os KPIs e métricas consolidados estão disponíveis no arquivo [**`dashboard_associacao.html`**](dashboard_associacao.html).
+* **Dashboard:** [**Clique aqui para abrir a visualização interativa no navegador**](https://github.io)
+
 
 
