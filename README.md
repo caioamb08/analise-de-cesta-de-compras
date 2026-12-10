@@ -18,7 +18,8 @@ A modelagem combinou dois algoritmos com **suporte mínimo estabelecido em 2%** 
 ## **Reprodução e Entregáveis**
 
 * **Notebook:** Execute **`associacao-projeto.ipynb`** após instalar as dependências (`pip install pandas numpy matplotlib pyECLAT mlxtend`).
-* **Dashboard:** [**Clique aqui para abrir a visualização interativa no navegador**](https://github.io)
+* **Dashboard:** https://github.io
+
 
 
 
