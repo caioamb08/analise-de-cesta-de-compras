@@ -18,7 +18,7 @@ A modelagem combinou dois algoritmos com **suporte mínimo estabelecido em 2%** 
 ## **Reprodução e Entregáveis**
 
 * **Notebook:** Execute **`associacao-projeto.ipynb`** após instalar as dependências (`pip install pandas numpy matplotlib pyECLAT mlxtend`).
-* **Dashboard:** https://caioamb08 . github . io / analise-de-cesta-de-compras / dashboard_associacao.html
+* **Dashboard:** https://caioamb08githubio/analise-de-cesta-de-compras/dashboard_associacao.html
 
 
 
