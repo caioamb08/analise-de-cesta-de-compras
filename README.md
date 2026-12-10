@@ -1,23 +1,20 @@
-# Market Basket Analysis: Regras de Associação
+Market Basket Analysis: Regras de Associação
 
-Este projeto aplica técnicas de análise de cesta de compras para identificar produtos comprados juntos em transações comerciais, buscando padrões que apoiem ações como cross-selling e ofertas combinadas.
+Este repositório apresenta uma análise exploratória de cesta de compras voltada à identificação de padrões de coocorrência em transações comerciais. O foco é gerar inteligência de negócio acionável para estratégias de cross-selling, bundle de produtos e otimização de layout de vendas.
 
-## Dados e Ferramentas
+Arquitetura e Dados
 
-A análise foi feita em Python (usando Pandas, NumPy, Matplotlib, pyECLAT e mlxtend) a partir da base `Example2` da biblioteca `pyECLAT`. O conjunto reúne 3.001 transações e 119 produtos distintos, que foram convertidos em uma matriz binária para a modelagem.
+Desenvolvido em Python (pandas, numpy, matplotlib, pyECLAT, mlxtend), o pipeline processa a base Example2 (3.001 transações e 119 SKUs distintos), convertendo os registros transacionais em uma matriz esparsa binária para mineração de padrões não supervisionada.
 
-## Metodologia e Resultados
+Abordagem Analítica e Principais Achados
 
-Foram utilizados dois algoritmos complementares com suporte mínimo de 2%:
+A modelagem combinou dois algoritmos com suporte mínimo estabelecido em 2% para capturar tanto o volume quanto a relevância estatística das associações:
+• Frequência de Pares (ECLAT): Mapeou 33 combinações recorrentes. O par Spaghetti + Mineral Water liderou em volume absoluto (6,06% das transações), seguido pelas combinações de Mineral Water com Milk (4,83%) e Eggs (4,80%).
+• Força e Direcionalidade (Apriori): Filtrado por lift mínimo de 1,0, destacou a regra Ground Beef → Spaghetti (lift de 2,10 e confiança de 38,43%), apontando uma propensão de compra conjunta mais que duas vezes superior à independência estatística. Relações como Soup → Mineral Water (lift 1,99) e Tomatoes → Spaghetti (lift 1,88) também apresentaram forte aderência.
+Conclusão de Negócio: Enquanto o ECLAT orienta ações de alto giro e visibilidade de gôndola, o Apriori fundamenta gatilhos direcionados de recomendação. Ressalta-se que os achados refletem coocorrência estatística, exigindo validação via testes A/B antes da implementação em produção.
 
-* **ECLAT:** Focado na frequência de pares de produtos. Identificou 33 combinações frequentes, com destaque para **Spaghetti + Mineral Water** (presente em 6,06% das transações), seguida por **Milk + Mineral Water** (4,83%) e **Eggs + Mineral Water** (4,80%).
-* **Apriori:** Focado na força e direção das regras (com lift mínimo de 1,0). O maior destaque foi **Ground Beef → Spaghetti** (lift de 2,10 e confiança de 38,43%), indicando que a compra conjunta ocorre mais que o dobro do esperado ao acaso. Outras relações fortes incluíram **Soup → Mineral Water** (lift de 1,99) e **Tomatoes → Spaghetti** (lift de 1,88).
+Reprodução e Entregáveis
 
-Enquanto o ECLAT mostra os itens mais populares juntos, o Apriori revela a intensidade da associação. Na prática, esses padrões servem como base para testar promoções e reorganizar produtos, lembrando que associação estatística não comprova relação de causa e efeito.
-
-## Como executar e visualizar
-
-1. Clone o repositório e instale as bibliotecas: `pip install pandas numpy matplotlib pyECLAT mlxtend`
-2. Abra o arquivo `associacao-projeto.ipynb` e execute as células em ordem.
-3. Para ver o resumo visual dos indicadores, abra o arquivo [`dashboard_associacao.html`](dashboard_associacao.html) no navegador.
+• Notebook: Execute associacao-projeto.ipynb após instalar as dependências (pip install pandas numpy matplotlib pyECLAT mlxtend).
+• Visualização: Os KPIs e métricas consolidados estão disponíveis no arquivo dashboard_associacao.html.
 
